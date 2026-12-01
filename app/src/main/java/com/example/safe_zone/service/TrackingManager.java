@@ -28,7 +28,7 @@ import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class TrackingManager implements MockLocationService.MockLocationListener, MockCarService.MockCarListener {
+public class TrackingManager implements MockLocationService.MockLocationListener {
     private static TrackingManager instance;
 
     public enum AlertReason {
@@ -44,9 +44,6 @@ public class TrackingManager implements MockLocationService.MockLocationListener
         void onDevModeChanged(boolean devMode);
         /** Called (on the main thread) whenever the saved geofence list changes. */
         default void onGeofencesChanged() {}
-        default void onCarLocationUpdated(double lat, double lng) {}
-        default void onCarSimulationStarted() {}
-        default void onCarSimulationStopped() {}
     }
 
     /** Fixes less accurate than this are recorded but not used for zone decisions,
@@ -68,9 +65,6 @@ public class TrackingManager implements MockLocationService.MockLocationListener
     private AlertReason alertReason;
     private boolean isTracking = false;
     private int fixesSincePrune = 0;
-    private boolean isCarSimulationRunning = false;
-    private double currentCarLat = 0;
-    private double currentCarLng = 0;
 
     // In-memory cache so getSavedGeofences() never hits the DB on the hot path
     private List<Geofence> geofenceCache = new ArrayList<>();
@@ -125,7 +119,6 @@ public class TrackingManager implements MockLocationService.MockLocationListener
             triggeredAlertGeofence = null;
             alertReason = null;
         } else {
-            stopCarSimulation();
             insideGeofenceIds.clear();
         }
 
@@ -321,51 +314,6 @@ public class TrackingManager implements MockLocationService.MockLocationListener
         onLocationFixReceived(fix);
     }
 
-    @Override
-    public void onCarFix(double lat, double lng) {
-        currentCarLat = lat;
-        currentCarLng = lng;
-        for (TrackingObserver obs : new ArrayList<>(observers)) {
-            obs.onCarLocationUpdated(lat, lng);
-        }
-    }
-
-    @Override
-    public void onCarSimulationComplete() {
-        // Car reached the kid — trigger transit violation alert
-        isCarSimulationRunning = false;
-        // Create a WALKING_ONLY geofence to represent the violation
-        Geofence violationZone = new Geofence(DEMO_ZONE_ID, "School Zone", new ArrayList<>(), GeofenceType.WALKING_ONLY);
-        triggeredAlertGeofence = violationZone;
-        alertReason = AlertReason.TRANSIT_VIOLATION;
-        notifyAlert(violationZone, AlertReason.TRANSIT_VIOLATION);
-        for (TrackingObserver obs : new ArrayList<>(observers)) {
-            obs.onCarSimulationStopped();
-        }
-    }
-
-    public void startCarSimulation() {
-        if (isCarSimulationRunning) return;
-        isCarSimulationRunning = true;
-        MockCarService.getInstance().start(this);
-        for (TrackingObserver obs : new ArrayList<>(observers)) {
-            obs.onCarSimulationStarted();
-        }
-    }
-
-    public void stopCarSimulation() {
-        if (!isCarSimulationRunning) return;
-        isCarSimulationRunning = false;
-        MockCarService.getInstance().stop();
-        for (TrackingObserver obs : new ArrayList<>(observers)) {
-            obs.onCarSimulationStopped();
-        }
-    }
-
-    public boolean isCarSimulationRunning() {
-        return isCarSimulationRunning;
-    }
-
     public void onLocationFixReceived(LocationFix fix) {
         this.currentFix = fix;
 
@@ -441,10 +389,6 @@ public class TrackingManager implements MockLocationService.MockLocationListener
             triggeredAlertGeofence = exitedGeofence;
             alertReason = AlertReason.EXITED_ZONE;
             notifyAlert(exitedGeofence, AlertReason.EXITED_ZONE);
-            // In dev mode, automatically start car simulation after zone exit
-            if (prefs.isDevMode() && !isCarSimulationRunning) {
-                new Handler(Looper.getMainLooper()).postDelayed(this::startCarSimulation, 3000);
-            }
         } else if (transitAlertGeofence != null) {
             triggeredAlertGeofence = transitAlertGeofence;
             alertReason = AlertReason.TRANSIT_VIOLATION;

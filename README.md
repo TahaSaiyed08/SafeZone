@@ -42,17 +42,13 @@ Tap-to-drop vertex drawing. Non-convex boundaries supported. Ray-casting point-i
 </td>
 <td width="50%">
 
-### 🚗 Developer Mode — Full Demo Flow
+### 🛠️ Developer Mode — Full Demo Flow
 
 ```
 [Dev Mode ON]
    ↓ 0s   Kid placed INSIDE "School Zone"
    ↓ ~40s  Kid crosses boundary
    🚨 Alert: Left Safe Zone
-   ↓ +3s   Car spawns on map (north)
-   🚗 Car drives south toward kid
-   ↓ ~80s  Car reaches kid
-   🚨 Alert: Transit Violation
 ```
 
 </td>
@@ -148,7 +144,6 @@ app/src/main/
   ├── service/
   │   ├── TrackingManager.java       Central singleton — GPS, geofence, alerts
   │   ├── MockLocationService.java   Scripted kid walk (dev mode)
-  │   ├── MockCarService.java        🆕 Animated car simulation (dev mode)
   │   ├── LocationService.java       Real GPS foreground service
   │   ├── ActivityTransitionReceiver.java
   │   └── CloudSyncManager.java      Firebase bridge
@@ -156,7 +151,7 @@ app/src/main/
   ├── ui/
   │   ├── LoginActivity.java         Static login (any credentials)
   │   ├── MainActivity.java          ViewPager2 + BottomNav host
-  │   ├── DashboardFragment.java     Map + kid marker + 🆕 car marker
+  │   ├── DashboardFragment.java     Map + kid marker + geofence polygons
   │   ├── ZonesFragment.java
   │   ├── HistoryFragment.java
   │   ├── SafetyFragment.java
@@ -232,6 +227,18 @@ See [`FIREBASE_SETUP.md`](FIREBASE_SETUP.md) — takes ~5 minutes, free Firebase
 | Location | Fused Location Provider (real), MockLocationService (dev) |
 | Activity | Google Play Services ActivityRecognition |
 | Auth | Static (no backend) — SharedPreferences session |
+
+---
+
+## 🔮 Future Prospects
+
+| Feature | Description |
+|---|---|
+| 🚗 **Driving Simulation** | Animated car marker drives toward the kid after zone exit, triggering a transit-violation alert automatically — full visual presentation flow on the map |
+| 📱 **Push Notifications** | FCM-based alerts so the parent's phone wakes up even when the app is backgrounded |
+| 🗓️ **Zone Schedules** | Time-based geofence activation (e.g. school zone only active Mon–Fri 8am–4pm) |
+| 🗺️ **Route Tracking** | Draw expected commute path; alert if the child deviates from the route |
+| 👨‍👩‍👧 **Multi-Child Support** | Track multiple children from one parent dashboard |
 
 ---
 

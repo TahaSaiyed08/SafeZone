@@ -10,7 +10,6 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.example.safe_zone.R;
@@ -44,7 +43,6 @@ public class DashboardFragment extends Fragment implements TrackingManager.Track
     private TrackingManager trackingManager;
     private SharedPreferencesHelper prefs;
     private Marker userMarker;
-    private Marker carMarker;
     private final List<Polygon> polygonOverlays = new ArrayList<>();
 
     @Nullable
@@ -129,10 +127,6 @@ fabSosPanic.setOnClickListener(v -> {
         super.onDestroyView();
         polygonOverlays.clear();
         userMarker = null;
-        if (carMarker != null) {
-            mapView.getOverlays().remove(carMarker);
-            carMarker = null;
-        }
         if (mapView != null) {
             mapView.onDetach();
             mapView = null;
@@ -265,37 +259,5 @@ fabSosPanic.setOnClickListener(v -> {
     @Override
     public void onDevModeChanged(boolean devMode) {
         updateDevModeUI();
-    }
-
-    @Override
-    public void onCarSimulationStarted() {
-        if (getActivity() == null || mapView == null) return;
-        // Car marker will appear on first onCarLocationUpdated call
-    }
-
-    @Override
-    public void onCarLocationUpdated(double lat, double lng) {
-        if (getActivity() == null || mapView == null) return;
-        GeoPoint carPoint = new GeoPoint(lat, lng);
-        if (carMarker == null) {
-            carMarker = new Marker(mapView);
-            carMarker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
-            carMarker.setTitle("Vehicle");
-            carMarker.setIcon(ContextCompat.getDrawable(
-                    requireContext(), R.drawable.ic_car_top));
-            mapView.getOverlays().add(carMarker);
-        }
-        carMarker.setPosition(carPoint);
-        mapView.invalidate();
-    }
-
-    @Override
-    public void onCarSimulationStopped() {
-        if (mapView == null) return;
-        if (carMarker != null) {
-            mapView.getOverlays().remove(carMarker);
-            carMarker = null;
-            mapView.invalidate();
-        }
     }
 }
