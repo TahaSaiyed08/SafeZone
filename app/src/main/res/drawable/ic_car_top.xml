@@ -1,0 +1,119 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Car body shadow -->
+    <path
+        android:fillColor="#33000000"
+        android:pathData="M10,14 Q10,10 14,10 L34,10 Q38,10 38,14 L38,38 Q38,42 34,42 L14,42 Q10,42 10,38 Z"
+        android:translateY="1.5" />
+
+    <!-- Car body main -->
+    <path
+        android:fillColor="#E53935"
+        android:pathData="M10,14 Q10,10 14,10 L34,10 Q38,10 38,14 L38,38 Q38,42 34,42 L14,42 Q10,42 10,38 Z" />
+
+    <!-- Car roof (cabin) -->
+    <path
+        android:fillColor="#C62828"
+        android:pathData="M15,17 Q15,14 18,14 L30,14 Q33,14 33,17 L33,30 Q33,33 30,33 L18,33 Q15,33 15,30 Z" />
+
+    <!-- Windshield (front) -->
+    <path
+        android:fillColor="#B3E5FC"
+        android:strokeColor="#0288D1"
+        android:strokeWidth="0.5"
+        android:pathData="M17,15 L31,15 L31,21 Q24,23 17,21 Z" />
+
+    <!-- Rear window -->
+    <path
+        android:fillColor="#B3E5FC"
+        android:strokeColor="#0288D1"
+        android:strokeWidth="0.5"
+        android:pathData="M17,32 L31,32 L31,26 Q24,24 17,26 Z" />
+
+    <!-- Hood (front) -->
+    <path
+        android:fillColor="#EF5350"
+        android:pathData="M13,10 L35,10 L35,15 L13,15 Z" />
+
+    <!-- Trunk (rear) -->
+    <path
+        android:fillColor="#EF5350"
+        android:pathData="M13,33 L35,33 L35,42 L13,42 Z" />
+
+    <!-- Left headlights -->
+    <path
+        android:fillColor="#FFF9C4"
+        android:pathData="M12,10 L16,10 L16,13 L12,13 Z" />
+    <!-- Left headlight glow -->
+    <path
+        android:fillColor="#FFEE58"
+        android:pathData="M13,10.5 L15.5,10.5 L15.5,12.5 L13,12.5 Z" />
+
+    <!-- Right headlights -->
+    <path
+        android:fillColor="#FFF9C4"
+        android:pathData="M32,10 L36,10 L36,13 L32,13 Z" />
+    <!-- Right headlight glow -->
+    <path
+        android:fillColor="#FFEE58"
+        android:pathData="M32.5,10.5 L35,10.5 L35,12.5 L32.5,12.5 Z" />
+
+    <!-- Left tail lights -->
+    <path
+        android:fillColor="#E53935"
+        android:pathData="M12,38 L16,38 L16,42 L12,42 Z" />
+    <path
+        android:fillColor="#FF1744"
+        android:pathData="M13,38.5 L15.5,38.5 L15.5,41.5 L13,41.5 Z" />
+
+    <!-- Right tail lights -->
+    <path
+        android:fillColor="#E53935"
+        android:pathData="M32,38 L36,38 L36,42 L32,42 Z" />
+    <path
+        android:fillColor="#FF1744"
+        android:pathData="M32.5,38.5 L35,38.5 L35,41.5 L32.5,41.5 Z" />
+
+    <!-- Front-left wheel -->
+    <path
+        android:fillColor="#212121"
+        android:pathData="M8,10 Q7,10 7,11 L7,16 Q7,17 8,17 L12,17 Q13,17 13,16 L13,11 Q13,10 12,10 Z" />
+    <path
+        android:fillColor="#616161"
+        android:pathData="M8.5,11 L11.5,11 L11.5,16 L8.5,16 Z" />
+
+    <!-- Front-right wheel -->
+    <path
+        android:fillColor="#212121"
+        android:pathData="M36,10 Q35,10 35,11 L35,16 Q35,17 36,17 L40,17 Q41,17 41,16 L41,11 Q41,10 40,10 Z" />
+    <path
+        android:fillColor="#616161"
+        android:pathData="M36.5,11 L39.5,11 L39.5,16 L36.5,16 Z" />
+
+    <!-- Rear-left wheel -->
+    <path
+        android:fillColor="#212121"
+        android:pathData="M8,36 Q7,36 7,37 L7,42 Q7,43 8,43 L12,43 Q13,43 13,42 L13,37 Q13,36 12,36 Z" />
+    <path
+        android:fillColor="#616161"
+        android:pathData="M8.5,37 L11.5,37 L11.5,42 L8.5,42 Z" />
+
+    <!-- Rear-right wheel -->
+    <path
+        android:fillColor="#212121"
+        android:pathData="M36,36 Q35,36 35,37 L35,42 Q35,43 36,43 L40,43 Q41,43 41,42 L41,37 Q41,36 40,36 Z" />
+    <path
+        android:fillColor="#616161"
+        android:pathData="M36.5,37 L39.5,37 L39.5,42 L36.5,42 Z" />
+
+    <!-- Center stripe detail -->
+    <path
+        android:fillColor="#C62828"
+        android:pathData="M23,10 L25,10 L25,42 L23,42 Z"
+        android:fillAlpha="0.3" />
+
+</vector>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SafeZone</string>
+    <string name="tab_map">Map</string>
+    <string name="tab_zones">Zones</string>
+    <string name="tab_history">History</string>
+    <string name="tab_safety">Safety</string>
+    <string name="tab_role">Role</string>
+
+    <string name="dev_mode_banner">Dev Mode Active • Simulated Route</string>
+    <string name="critical_alert_banner">CRITICAL ALERT • Tap to view details</string>
+    <string name="add_geofence">ADD GEOFENCE</string>
+    <string name="simulate_driving">SIMULATE DRIVING</string>
+    <string name="recenter">Recenter</string>
+
+    <string name="role_parent">Parent / Guardian</string>
+    <string name="role_child">Child / Monitored User</string>
+    <string name="role_current_label">Active Role:</string>
+
+    <string name="role_parent_desc">Full administrative access: draw and delete geofence boundaries, view complete telemetry history logs, and edit emergency contacts &amp; alert settings.</string>
+    <string name="role_child_desc">Monitored mode: active background tracking status, simplified interface, and quick SOS panic button to immediately alert emergency contacts.</string>
+
+    <string name="family_code_title">Cloud Sync — Family Code</string>
+    <string name="family_code_desc">Enter the same code on the Parent and Child devices to bridge live location, alerts and safe zones through Firebase Realtime Database. Local history keeps working on SQLite even without this.</string>
+    <string name="family_code_hint">e.g. 7K9QZT</string>
+    <string name="btn_generate_code">Generate</string>
+    <string name="btn_save_code">Save &amp; Connect</string>
+</resources>
